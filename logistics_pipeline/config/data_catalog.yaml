@@ -1,0 +1,18 @@
+datasets:
+  fact_shipment_sla:
+    owner: logistics_bi_team
+    grain: one_row_per_shipment
+    sla_freshness: "07:00_daily"
+    retention_days: 1095
+    pii_columns: []
+  dim_customer:
+    owner: mdm_team
+    grain: scd_type_2_customer_version
+    pii_columns: [customer_name, contact_email,delivery_address]
+    erasure_key: customer_id
+  quarantine_errors:
+    owner: data_engineering_oncall
+    retention_days: 90
+    pii_columns: [delivery_address]
+
+    

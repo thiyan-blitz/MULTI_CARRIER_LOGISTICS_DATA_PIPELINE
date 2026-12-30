@@ -1,0 +1,40 @@
+{
+  "snapshot_generated_at": "2026-12-29T04:32:31.141010+00:00",
+  "tiers": [
+    {
+      "carrier_id": "CAR_BLUEDART",
+      "tier_name": "EXPRESS_AIR_SURFACE",
+      "sla_hours": 48,
+      "penalty_per_hour_inr": 250.0,
+      "grace_minutes": 30
+    },
+    {
+      "carrier_id": "CAR_BLUEDART",
+      "tier_name": "EXPRESS_SURFACE",
+      "sla_hours": 72,
+      "penalty_per_hour_inr": 175.0,
+      "grace_minutes": 60
+    },
+    {
+      "carrier_id": "CAR_DELHIVERY",
+      "tier_name": "STANDARD_SURFACE",
+      "sla_hours": 96,
+      "penalty_per_hour_inr": 120.0,
+      "grace_minutes": 120
+    },
+    {
+      "carrier_id": "CAR_GATI",
+      "tier_name": "SURFACE_ECONOMY",
+      "sla_hours": 96,
+      "penalty_per_hour_inr": 120.0,
+      "grace_minutes": 120
+    },
+    {
+      "carrier_id": "CAR_SAFEEX",
+      "tier_name": "PRIORITY_EXPRESS",
+      "sla_hours": 60,
+      "penalty_per_hour_inr": 200.0,
+      "grace_minutes": 45
+    }
+  ]
+}

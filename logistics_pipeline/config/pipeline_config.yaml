@@ -1,0 +1,49 @@
+platform:
+  name: b2b_logistics_sla
+  mode: batch
+  default_look_days: 3
+  row_count_drop_threshold: 0.30
+
+storage:
+  duckdb_path: data/audit/logistics_control.duckdb
+  bronze_dir: data/bronze
+  silver_dir: data/silver
+  gold_dir: data/gold
+  quarantine_dir: data/quarantine
+  audit_dir: data/audit
+
+control_store:
+  engine: sqlite
+  path: data/audit/logistics_control.sqlite
+
+sources:
+  postgres_source:
+    engine: postgresql
+    host_env: localhost
+    port_env: 5432
+    db_env: log
+    user_env: PG_USER
+    password_env: PG_PASSWORD
+    schema: logistics_src
+    tables:
+      customers:
+        load_type: INCREMENTAL
+        watermark_column: updated_at
+        primary_key: customer_id
+        pii_columns: [customer_name,contact_email,delivery_address]
+      shipments:
+        load_type: INCREMENTAL
+        watermark_column: updated_at
+        primary_key: shipment_id
+        lookback_overlap_minutes: 15
+  carrier_scans:
+    type: file_drop
+    pattern: "carrier_scans_{run_data}.csv"
+    primary_key: scan_id
+    required_columns: [scan_id, shipment_id,event_timestamp,status, hub_code]
+  sla_tiers:
+    type: full_snapshot
+    path: "data/sources/sla_tiers.json"
+    primary_key: carrier_id
+
+  
