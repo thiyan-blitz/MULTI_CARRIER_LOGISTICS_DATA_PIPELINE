@@ -17,6 +17,8 @@ venv/
 **/data/gold/
 **/data/quarantine/
 **/data/audit/
+**/governance/
+**/sources/
 *.sqlite
 *.parquet
 
